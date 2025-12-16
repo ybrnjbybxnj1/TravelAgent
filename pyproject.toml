@@ -1,0 +1,44 @@
+[project]
+name = "trip-planner"
+version = "0.1.0"
+description = "AI-powered trip planning using multi-agent system with LangChain and LangGraph"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "airports>=0.1.2",
+    "langchain>=1.1.3,<2.0.0",
+    "langchain-openai>=1.1.3,<2.0.0",
+    "langchain-community>=0.4.1,<0.5.0",
+    "langgraph>=1.0.5,<2.0.0",
+    "fastapi>=0.124.4,<0.125.0",
+    "uvicorn>=0.38.0,<0.39.0",
+    "pydantic>=2.12.5,<3.0.0",
+    "python-dotenv>=1.2.1,<2.0.0",
+    "httpx>=0.28.1,<0.29.0",
+    "pydantic-settings>=2.0.0,<3.0.0",
+    "amadeus>=12.0.0",
+    "aiogram>=3.23.0",
+]
+
+[project.scripts]
+trip-planner = "src.cli.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.poetry]
+name = "trip-planner"
+version = "0.1.0"
+description = "AI-powered trip planning using multi-agent system with LangChain and LangGraph"
+authors = ["John Doe <example@example.com>"]
+readme = "README.md"
+packages = [{include = "src"}]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+    "pytest-cov>=7.0.0",
+]

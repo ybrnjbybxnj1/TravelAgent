@@ -1,0 +1,48 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: trip-planner:latest
+    container_name: trip-planner-api
+    restart: unless-stopped
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./data:/app/data
+    env_file:
+      - .env
+    environment:
+      - PYTHONUNBUFFERED=1
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health').read()"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+    networks:
+      - trip-planner-network
+
+  telegram-bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: trip-planner:latest
+    container_name: trip-planner-telegram
+    restart: unless-stopped
+    volumes:
+      - ./data:/app/data
+    env_file:
+      - .env
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: ["uv", "run", "python", "-m", "src.telegram.main"]
+    networks:
+      - trip-planner-network
+    depends_on:
+      api:
+        condition: service_healthy
+
+networks:
+  trip-planner-network:
+    driver: bridge
